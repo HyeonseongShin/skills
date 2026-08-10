@@ -34,7 +34,9 @@ already, in its current form, fails one of these:
 If none of these hold, a longer function is not automatically wrong — don't
 manufacture a split just to hit an arbitrary line count.
 
-## Core judgment: SRP / class & file boundaries
+## Core judgment: SOLID boundaries
+
+### SRP — reason to change
 
 Draw the boundary at **"reason to change,"** not at line count or file count:
 
@@ -46,6 +48,43 @@ Draw the boundary at **"reason to change,"** not at line count or file count:
 - Splitting one concern across multiple files/classes for the sake of "small
   files" without a distinct reason-to-change is the same mistake in reverse —
   don't do it just to look modular.
+
+### OCP — extend without modifying
+
+When a new variant/case requires editing an existing conditional (a
+switch/if-else branching on type or kind) rather than adding a new unit
+alongside it, that conditional is the seam to extract — polymorphism,
+strategy, or a registry lets new cases *add* code instead of *editing*
+shared code. Only extract the seam when new variants are actually expected to
+recur; one conditional that's unlikely to grow a third branch doesn't earn an
+abstraction for a hypothetical fourth.
+
+### LSP — a subtype must honor the supertype's contract
+
+A subclass/implementation that narrows accepted inputs, widens thrown
+exceptions, weakens a postcondition, or returns null/throws where the base
+type promises a value breaks every caller written against the base type's
+contract. Overriding a method to throw "not supported" or return a sentinel
+for one subtype is the tell — it means that subtype isn't really an "is-a" of
+the base and the hierarchy is wrong, not just the override.
+
+### ISP — don't force implementers to satisfy methods they don't use
+
+When an interface/abstract class accumulates methods that only some
+implementers use, and the rest stub them out as no-ops or "not implemented"
+exceptions, split the interface along the boundary of which callers actually
+need which methods — don't keep growing the widest interface to cover every
+caller's needs.
+
+### DIP — depend on abstractions, not concrete details, across a boundary
+
+When a change to a low-level detail (a specific DB driver, HTTP client, file
+format) would ripple into high-level business logic that calls it directly,
+invert the dependency: the high-level code depends on an interface it owns,
+and the detail implements that interface. Apply the same "reason to change"
+test as SRP to decide whether the inversion is warranted — an internal helper
+call with no realistic swap-out doesn't need an interface just to look
+decoupled.
 
 ## DRY vs. coincidental similarity
 
