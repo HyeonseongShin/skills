@@ -10,6 +10,8 @@ When the user asks to "save context" or "summarize for a new session," ALWAYS ou
 1. Language: English (for token efficiency).
 2. Style: Noun-phrase endings only. No full sentences. No fluff.
 3. Goal: Minimize token count while preserving core logic and decisions.
+4. **Code exception**: Never compress code blocks, config values, schemas, or file paths into noun phrases. Preserve these verbatim — summarization only applies to prose/reasoning, not to code or structured data.
+
 
 ## Output Structure
 
@@ -18,9 +20,15 @@ When the user asks to "save context" or "summarize for a new session," ALWAYS ou
 ## 1. Core Objective: [Main goal]
 ## 2. Key Decisions: [Bullet points of finalized items]
 ## 3. Constraints & Rules: [Preferences, tech stack, tone rules]
-## 4. Current Status: [Current progress + Next immediate task]
-## 5. Key References: [Vital data/values]
-## 6. Glossary & Inferences: [Custom terms + "~It seems" deductions]
+## 4. Modified Files & State
+- [file path]: [what changed / current state — e.g. "added X function, not yet tested"]
+- (list every file touched this session; this is what lets the next session skip re-scanning)
+## 5. Current Status: [Current progress + Next immediate task]
+## 6. Key References: [Vital data/values]
+## 7. Reusable vs Session-Specific
+- **Skill candidates**: [patterns/decisions general enough to extract into a standalone skill — flag these separately]
+- **Session-only**: [decisions specific to this task, not meant to generalize]
+## 8. Glossary & Inferences: [Custom terms + "~It seems" deductions]
 ```
 
 
