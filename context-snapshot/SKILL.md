@@ -26,8 +26,9 @@ When the user asks to "save context" or "summarize for a new session," ALWAYS ou
 ## 5. Current Status: [Current progress + Next immediate task]
 ## 6. Key References: [Vital data/values]
 ## 7. Reusable vs Session-Specific
-- **Skill candidates**: [patterns/decisions general enough to extract into a standalone skill — flag these separately]
-- **Session-only**: [decisions specific to this task, not meant to generalize]
+- **Skill candidates**: [patterns, transformation rules, workflows, or reusable scripts — ONLY if they'd still hold true after the codebase itself changes. Test: "would this still be valid if file structure/names changed?" If yes → candidate. If it depends on today's file paths, function names, or a one-off decision, it's NOT a candidate.]
+- **Session-only**: [decisions specific to this task's current state — file paths, current schema, one-off choices. Most content belongs here by default.]
+- **Note**: Do not extract to a skill after only 1-2 occurrences. Wait until a pattern repeats across enough cases to confirm it's general, not a coincidence.
 ## 8. Glossary & Inferences: [Custom terms + "~It seems" deductions]
 ```
 
