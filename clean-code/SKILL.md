@@ -98,7 +98,19 @@ which is worse than the original duplication.
 
 - Naming: intent-revealing, one word per concept, no abbreviations that need a
   comment to decode
-- Comments: only "why," never "what"; delete stale/commented-out code on sight
+- Comments: only "why," never "what". Before deleting a comment, check what it
+  is: a "what" comment that restates the code, a stale one that contradicts the
+  code, or commented-out code can go; a "why", a workaround/ticket reference, a
+  TODO with an owner, or a note on a non-obvious constraint stays. If unsure
+  whether it is stale, keep it and mention it
+- A comment is a debt marker, not a justification. It never excuses the code it
+  sits on: if code needs a comment to be understood or defended (unclear naming,
+  tangled structure, a questionable shortcut), the comment records a problem the
+  code should fix. Write one only when the code truly can't carry the "why"
+  (external constraint, workaround, non-obvious decision), and treat each as a
+  cost to keep small, not an asset to accumulate
+- Cleanup scope: remove stale comments and dead code only inside code the change
+  already touches; elsewhere, mention it instead of deleting
 - Errors: exceptions over sentinel/error-code returns; don't pass or return
   `null` where an explicit type/exception works
 
