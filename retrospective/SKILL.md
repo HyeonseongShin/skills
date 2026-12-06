@@ -29,7 +29,9 @@ Example:
  
 ## Step 2: Mine the Session
  
-Do not interview the user. Read back through the session record (user messages, tool calls, errors, corrections, skills invoked, files changed, `plan.md` if present) and extract evidence for each signal below. Skip any with no evidence.
+Do not interview the user. Read back through the session record (user messages, tool calls, errors, corrections, skills invoked, files changed, `plan.md` if present) and extract evidence for each signal below. A signal with no evidence is dropped silently; write N/A only in the final outputs.
+ 
+If the record is thin or absent (fresh session, compacted context), say so in one line and ask the user for a short summary of what was done before continuing. Don't fill the gap by guessing.
  
 - **Skill hit rate** — skills actually invoked or clearly applied vs. loaded but ignored.
 - **Skill gaps** — places the agent had to reason out or look up a convention because no skill or doc covered it.
@@ -44,6 +46,8 @@ Every item must trace to a concrete moment in the session. If the session doesn'
 ## Step 3: Four Outputs
  
 Produce exactly four outputs. Concise. If there's nothing to say, say so — don't pad.
+ 
+Fields the transcript can't show (`discovered`, `impact`, what would have helped upfront) are inferences. Prefix them with `(inferred)` and list them in the Step 4 question.
  
 ### Output 1: Skill Update Candidates
  
@@ -101,20 +105,20 @@ Only include gaps where the impact was real. Max 5.
 - One-time decision rationale → **docs/decisions/**
 ---
  
-## Step 4: plan.md Disposition
+## Step 4: Ask for Corrections
  
-End with a clear recommendation:
+After the draft, ask one short question covering any `(inferred)` items, what is wrong, and what is missing that only the user would know (intent, off-session context, decisions made elsewhere). Wait for the answer before Step 5. Fold any answer into the outputs; do not re-ask item by item.
+ 
+---
+ 
+## Step 5: plan.md Disposition
+ 
+End with a clear recommendation, based on the outputs as corrected in Step 4:
  
 - **Archive** — If the Decision Log has entries and future reference is likely
   → recommend moving to `docs/decisions/JIRA-XXX-<slug>.md`
 - **Discard** — If there were no meaningful decisions and the task was routine
   → state explicitly that deletion is fine
----
- 
-## Step 5: Ask for Corrections
- 
-After the draft, ask one short question: what is wrong, or what is missing that only the user would know (intent, off-session context, decisions made elsewhere)? Fold any answer into the outputs; do not re-ask item by item.
- 
 ---
  
 ## Gotchas

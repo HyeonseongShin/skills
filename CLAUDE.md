@@ -32,7 +32,7 @@ When editing or adding a skill, keep these conventions consistent with the exist
 - **`description` is the trigger condition.** It must spell out concrete situations/phrases that should cause the skill to load (e.g. "save context", "summarize for a new session"), plus explicit non-triggers where relevant. This field is load-bearing — vague descriptions mean the skill silently never fires.
 - **Language matching.** Skills that produce user-facing output (`grill-me`, `retrospective`) explicitly instruct the agent to match the user's language throughout. `context-snapshot` is the deliberate exception — it always outputs English for token efficiency.
 - **Density over completeness.** Several skills explicitly instruct "don't pad", "write N/A rather than inventing entries", "keep it short and dense". New skills should follow the same bias toward terse, structured output over prose.
-- **One-question-at-a-time interview pattern.** `grill-me` and `retrospective` both use a step-by-step probing protocol (ask one thing, wait for the answer, then proceed) rather than dumping a list of questions. Preserve this pattern if extending either skill.
+- **One-question-at-a-time interview pattern.** `grill-me` uses a step-by-step probing protocol (ask one thing, wait for the answer, then proceed) rather than dumping a list of questions. Preserve this pattern if extending it. `retrospective` is the deliberate exception — it drafts from the session record and asks the user only one closing correction question.
 
 ## Adding or renaming a skill
 
