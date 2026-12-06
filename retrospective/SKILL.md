@@ -20,41 +20,24 @@ Post-task debrief that turns completed work into a feedback signal — extractin
  
 ## Step 1: Acknowledge and Open
  
-One sentence acknowledging completion. Signal you're running a retrospective. Keep it short.
+One sentence acknowledging completion. Signal you're drafting a retrospective from the session. Keep it short. Do not ask the user to answer questions first.
  
 Example:
-> "Good work. Now that the task is done, want to do a quick retrospective and capture anything worth keeping for next time?"
+> "Good work. I'll draft a quick retrospective from this session."
  
 ---
  
-## Step 2: Probe — One Question at a Time
+## Step 2: Mine the Session
  
-Ask these in order. Skip any that clearly don't apply. Wait for each answer before continuing.
+Do not interview the user. Read back through the session record (user messages, tool calls, errors, corrections, skills invoked, files changed, `plan.md` if present) and extract evidence for each signal below. Skip any with no evidence.
  
-**Q1 — Skill hit rate**
-> "Were there moments in this task where a skill was actually useful? Which skill, and in what context?"
+- **Skill hit rate** — skills actually invoked or clearly applied vs. loaded but ignored.
+- **Skill gaps** — places the agent had to reason out or look up a convention because no skill or doc covered it.
+- **Decisions** — choices, rejected alternatives, or trade-offs whose *why* is not visible in the code alone.
+- **Friction** — errors, retries, wrong assumptions, user corrections, or context the user had to repeat.
+- **Surprises** — scope that grew, hidden dependencies, plan assumptions that turned out wrong.
  
-Listen for: which skills were useful, which were loaded but ignored.
- 
-**Q2 — Skill gaps**
-> "Were there things you had to reason through or look up yourself because no skill covered it?"
- 
-Listen for: missing conventions, undocumented patterns, implicit knowledge not written anywhere.
- 
-**Q3 — Decision capture**
-> "Were there any decisions made that future readers couldn't infer from the code alone? Things where the *why* would be invisible without context?"
- 
-Listen for: architectural choices, rejected alternatives, trade-offs — things that belong in a decision record but never get written.
- 
-**Q4 — Friction**
-> "Were there moments where the agent got stuck, or where you had to re-explain the same context more than once?"
- 
-Listen for: context that had to be re-explained, wrong assumptions, anything that slowed the loop.
- 
-**Q5 — Surprises**
-> "Was anything more complex than expected — or unexpectedly simple?"
- 
-Listen for: scope misestimation, hidden dependencies, assumptions in the original plan that turned out wrong.
+Every item must trace to a concrete moment in the session. If the session doesn't show it, it doesn't go in — write N/A rather than infer. The user's intent, motivation, or off-session context is not in the record; don't guess it.
  
 ---
  
@@ -128,8 +111,15 @@ End with a clear recommendation:
   → state explicitly that deletion is fine
 ---
  
+## Step 5: Ask for Corrections
+ 
+After the draft, ask one short question: what is wrong, or what is missing that only the user would know (intent, off-session context, decisions made elsewhere)? Fold any answer into the outputs; do not re-ask item by item.
+ 
+---
+ 
 ## Gotchas
  
+- Draft from evidence in the session, not from memory of what usually goes wrong. No evidence → N/A.
 - Don't fill in sections that have nothing to say. Write "N/A" explicitly rather than inventing entries.
 - Skill Update Candidates should only reflect things the agent actually struggled with — no generic improvement suggestions.
 - Decision Log is strictly for things that can't be inferred from the code alone. No implementation detail summaries.

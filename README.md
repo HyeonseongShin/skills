@@ -14,7 +14,7 @@ Triggers automatically before non-trivial implementation, design, or decision-ma
 
 ### [retrospective](./retrospective/SKILL.md)
 
-Runs a structured post-task retrospective once a task is complete. Probes for skill gaps, decisions worth recording, friction points, and surprises, then produces skill update candidates, a decision log, next-task heads-up notes, and a context gap report.
+Runs a structured post-task retrospective once a task is complete. Drafts from the session record (skill gaps, decisions worth recording, friction points, surprises) instead of interviewing the user, then asks for corrections. Produces skill update candidates, a decision log, next-task heads-up notes, and a context gap report.
 
 Triggers when a task is marked done, a `plan.md` is about to be deleted, or on explicit request.
 
